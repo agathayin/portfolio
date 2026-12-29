@@ -1,5 +1,4 @@
 "use client";
-import { useState, useEffect } from "react";
 import Image from "next/image";
 import { CartItem } from "../interface";
 import _ from "lodash";
@@ -14,17 +13,11 @@ export default function OrderModal({
   onSubmit: () => void;
   isShown: boolean;
 }) {
-  const [totalQty, setTotalQty] = useState(0);
-  const [totalPrice, setTotalPrice] = useState(0);
-  useEffect(() => {
-    let newQty = _.sumBy(cart, "qty");
-    setTotalQty(newQty);
-    let newPrice = _.round(
-      _.sumBy(cart, (el) => el.qty * el.price),
-      2
-    );
-    setTotalPrice(newPrice);
-  }, [cart]);
+  const totalQty = _.sumBy(cart, "qty");
+  const totalPrice = _.round(
+    _.sumBy(cart, (el) => el.qty * el.price),
+    2
+  );
 
   return isShown ? (
     <div className="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true" id="orderModal">

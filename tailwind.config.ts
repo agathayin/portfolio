@@ -8,10 +8,22 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        ink: {
+          950: "#0b1120",
+          900: "#0f172a",
+          800: "#1e293b",
+          700: "#334155",
+        },
+        mist: "#99a2b0",
+        accent: {
+          DEFAULT: "#7dd3fc",
+          strong: "#38bdf8",
+        },
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
     },
   },

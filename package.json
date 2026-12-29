@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "serve out",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@types/lodash": "^4.17.7",

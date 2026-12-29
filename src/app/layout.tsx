@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "Agatha Yin",
-  description: "Personal portfolio.",
-  keywords: "portfolio, javascript, developer, frontend",
+  metadataBase: new URL("https://agathayin.net"),
+  title: { default: "Agatha Yin | Full-stack developer", template: "%s | Agatha Yin" },
+  description:
+    "Portfolio of Agatha Yin, a full-stack developer in New York with a background in interactive design.",
+  keywords: "portfolio, javascript, typescript, react, next.js, developer, frontend, full stack",
+  openGraph: {
+    title: "Agatha Yin | Full-stack developer",
+    description: "Projects and work by Agatha Yin.",
+    url: "https://agathayin.net",
+    images: ["/images/projects/todo-animation.png"],
+  },
 };
 
 export default function RootLayout({
@@ -19,11 +24,8 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" href="/logo-black.svg" sizes="any" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
       </head>
-      <body>
-        <main>{children}</main>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
