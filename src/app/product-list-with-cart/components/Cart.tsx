@@ -1,5 +1,4 @@
 "use client";
-import { useState, useEffect } from "react";
 import Image from "next/image";
 import { CartItem, RemoveProductFn } from "../interface";
 import _ from "lodash";
@@ -13,17 +12,11 @@ export default function Cart({
   onChange: RemoveProductFn;
   onSubmit: () => void;
 }) {
-  const [totalQty, setTotalQty] = useState(0);
-  const [totalPrice, setTotalPrice] = useState(0);
-  useEffect(() => {
-    let newQty = _.sumBy(cart, "qty");
-    setTotalQty(newQty);
-    let newPrice = _.round(
-      _.sumBy(cart, (el) => el.qty * el.price),
-      2
-    );
-    setTotalPrice(newPrice);
-  }, [cart]);
+  const totalQty = _.sumBy(cart, "qty");
+  const totalPrice = _.round(
+    _.sumBy(cart, (el) => el.qty * el.price),
+    2
+  );
 
   function roundCurrency(num: number = 0, precision: number = 2) {
     let integer = Math.floor(num);
