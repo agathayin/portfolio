@@ -56,6 +56,17 @@ export const projects: Project[] = [
 
   // ---- New builds (routes in this repo) ----
   {
+    slug: "keep-the-lights-on",
+    title: "Keep the Lights On",
+    summary: "2027 as a city of 365 windows: a calendar and habit tracker where every day you keep your resolution lights one up.",
+    image: img("keep-the-lights-on.jpg"),
+    tags: ["React", "Next.js", "TypeScript", "GSAP", "Tailwind"],
+    kind: "build",
+    group: "React/Next",
+    href: "/keep-the-lights-on",
+    featured: true,
+  },
+  {
     slug: "todo-animation",
     title: "Todo Animation",
     summary: "A todo list where every completed task grows a little animated world, with GSAP timelines.",
